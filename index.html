@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>ILoveQuickSaver - Multi-Platform Video & Audio Downloader</title>
+    <meta name="description" content="Download high-fidelity media files from YouTube, TikTok, Instagram, and Twitter. High-quality MP4 and MP3 extractions with zero hassle.">
+    <meta name="keywords" content="video downloader, audio extractor, download mp3, youtube to mp4, trim youtube online, tiktok downloader, instagram reel saver">
+    
+    <link rel="icon" type="image/png" href="images/fevicon.png">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo-area">
+                <img src="images/logo.png" alt="ILoveQuickSaver Logo" class="site-logo">
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active" onclick="switchTab('downloader')">Home / Downloader</a>
+                <a href="#" class="nav-link" onclick="switchTab('dashboard')">History Dashboard</a>
+                <a href="#" class="nav-link" onclick="switchTab('about')">About</a>
+                <a href="#" class="nav-link" onclick="switchTab('faq')">FAQ</a>
+                <a href="#" class="nav-link" onclick="switchTab('contact')">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-btn"><span class="mode-icon">🌙</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <section id="downloaderTab" class="hero-section tab-content">
+            <h1 class="hero-title">
+                ILoveQuickSaver 
+                <img src="images/fevicon.png" alt="Favorite Heart" class="title-heart-icon">
+            </h1>
+            <p class="hero-subtitle">Download high-fidelity media files from YouTube, TikTok, Instagram, and Twitter.</p>
+            
+            <div class="converter-card">
+                <form id="fetchForm" class="search-form">
+                    <div class="input-group">
+                        <input type="url" id="youtubeUrl" placeholder="Paste video, reel, or playlist link here..." required>
+                        <button type="submit" id="fetchBtn" class="btn-primary">Analyze URL</button>
+                    </div>
+                </form>
+                <div id="validationMessage" class="error-msg hidden"></div>
+            </div>
+
+            <div id="loaderContainer" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p id="statusText" class="status-text">Parsing stream mapping fields...</p>
+            </div>
+
+            <div id="playlistCard" class="meta-card hidden">
+                <h3 id="playlistTitle" class="video-title">Playlist Content</h3>
+                <p class="video-author">Select items to extract consecutively:</p>
+                <div id="playlistVideosList" class="playlist-list"></div>
+            </div>
+
+            <div id="videoMetaCard" class="meta-card hidden">
+                <div class="meta-grid">
+                    <div class="thumbnail-wrapper">
+                        <img id="videoThumbnail" src="" alt="Thumbnail" class="video-thumbnail">
+                    </div>
+                    <div class="details-wrapper">
+                        <h3 id="videoTitle" class="video-title">Media Processing Engine</h3>
+                        <p id="videoAuthor" class="video-author">Channel</p>
+                        
+                        <div class="trimmer-container">
+                            <label class="section-label">Optional Media Trimming Slider</label>
+                            <div class="slider-fields">
+                                <div>Start: <input type="number" id="trimStart" value="0" min="0">s</div>
+                                <div>End: <input type="number" id="trimEnd" value="10" min="1">s</div>
+                            </div>
+                        </div>
+
+                        <div class="download-controls">
+                            <div class="select-wrapper">
+                                <label for="formatSelect">Select Output Structure:</label>
+                                <select id="formatSelect" class="form-select">
+                                    <optgroup label="High Definition Video Tracks">
+                                        </optgroup>
+                                    <optgroup label="Advanced Professional Audio">
+                                        <option value="mp3_320">Audio: MP3 Format (320kbps Ultra-HQ)</option>
+                                        <option value="mp3_192">Audio: MP3 Format (192kbps Standard)</option>
+                                        <option value="wav">Audio: WAV Format (Lossless Mastering)</option>
+                                        <option value="video_muted">Video: High-Def MP4 (Muted/No Audio)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                            <button id="downloadBtn" class="btn-success">Trigger Generation Sequence</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="progressWrapper" class="progress-wrapper hidden">
+                    <div class="progress-bar-container"><div id="progressBarFill" class="progress-bar-fill"></div></div>
+                    <p id="progressStatus" class="progress-status">Running codec pipelines...</p>
+                    <div class="terminal-log-container">
+                        <div class="terminal-header">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                            <span class="terminal-title">System Status Console</span>
+                        </div>
+                        <pre id="liveLogs" class="terminal-body">Awaiting execution trace block...</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboardTab" class="hero-section tab-content hidden">
+            <h2 class="hero-title">Your Media Library Storage Dashboard</h2>
+            <p class="hero-subtitle">Instant reference logs tracking files analyzed during this operational frame.</p>
+            <div class="converter-card text-left">
+                <div id="dashboardHistoryGrid" class="dashboard-grid">
+                    <p class="status-text">No elements processed during this active framework context.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="aboutTab" class="hero-section tab-content hidden">
+            <h2 class="hero-title">About ILoveQuickSaver</h2>
+            <p class="hero-subtitle">High-speed, multi-platform media access without limits.</p>
+            <div class="converter-card text-left">
+                <p style="line-height: 1.6; margin-bottom: 1rem;"><strong>ILoveQuickSaver</strong> is an advanced, ultra-responsive web service designed to facilitate high-fidelity local media preservation. By integrating cutting-edge extraction frameworks, our platform enables creators, researchers, and content enthusiasts to isolate, trim, and store video and audio tracks from major networks cleanly.</p>
+                <p style="line-height: 1.6;">Our core values center around data transparency, lightning-fast client-side delivery, and clean user experience configurations without forced ad redirections or malicious payload scripts.</p>
+            </div>
+        </section>
+
+        <section id="faqTab" class="hero-section tab-content hidden">
+            <h2 class="hero-title">Frequently Asked Questions</h2>
+            <p class="hero-subtitle">Got questions? We've got answers.</p>
+            <div class="converter-card text-left">
+                <div class="faq-accordion">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">What file configurations are supported? <span>+</span></div>
+                        <div class="faq-answer">The engine supports adaptive MP4 video resolutions from standard 360p up to pristine 4K video tracks. For audio extractions, you can choose between ultra-high-quality 320kbps MP3s or completely lossless WAV formats.</div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">How does the video trimmer function work? <span>+</span></div>
+                        <div class="faq-answer">When you specify operational timestamps, our backend instructs the media server to selectively download and cut only that precise segment directly from the cloud stream via FFmpeg, saving you time and bandwidth.</div>
+                    </div>
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">Is there a limit on file extraction lengths? <span>+</span></div>
+                        <div class="faq-answer">No! ILoveQuickSaver imposes zero arbitrary restrictions on file lengths. However, massive long-form video files will naturally take longer for post-processing codecs to safely merge on the server.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contactTab" class="hero-section tab-content hidden">
+            <h2 class="hero-title">Get in Touch</h2>
+            <p class="hero-subtitle">Have a feature request or noticed an issue? Drop us a message.</p>
+            <div class="converter-card text-left">
+                <form id="contactForm" class="dashboard-grid" onsubmit="handleContactSubmit(event)">
+                    <div class="select-wrapper">
+                        <label class="section-label">Your Name</label>
+                        <input type="text" class="form-select" placeholder="Enter your name" required style="cursor: text;">
+                    </div>
+                    <div class="select-wrapper" style="margin-top: 1rem;">
+                        <label class="section-label">Your Email Address</label>
+                        <input type="email" class="form-select" placeholder="name@example.com" required style="cursor: text;">
+                    </div>
+                    <div class="select-wrapper" style="margin-top: 1rem;">
+                        <label class="section-label">Message / Feedback</label>
+                        <textarea class="form-select" rows="4" placeholder="How can we improve the downloader suite?" required style="cursor: text; font-family: inherit; min-height: 100px; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1.5rem; width: 100%;">Send Message</button>
+                </form>
+                <div id="contactSuccess" class="progress-status hidden" style="margin-top: 1rem; color: var(--success-color); text-align: center;">&#10003; Message transmitted locally! Thank you for your feedback.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand-column">
+                <img src="images/logo.png" alt="ILoveQuickSaver" class="footer-logo">
+                <p class="footer-tagline">Providing seamless, high-fidelity media extraction pipelines from the cloud straight to your local storage directory.</p>
+            </div>
+            
+            <div class="footer-links-column">
+                <h4>Navigation</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#" onclick="switchTab('downloader'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Home / Downloader</a></li>
+                    <li><a href="#" onclick="switchTab('dashboard'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">History Dashboard</a></li>
+                    <li><a href="#" onclick="switchTab('about'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">About Platform</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-column">
+                <h4>Support & Legal</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#" onclick="switchTab('faq'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">FAQ Accordion</a></li>
+                    <li><a href="#" onclick="switchTab('contact'); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Contact & Help</a></li>
+                    <li><a href="#" onclick="alert('Disclaimer: This utility is built strictly for personal media preservation and educational archival indexing. Please respect copyright laws in your local jurisdiction.'); return false;">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom-bar">
+            <p>&copy; 2026 ILoveQuickSaver. Engineered locally with Flask, Python, and advanced yt-dlp automation.</p>
+        </div>
+    </footer>
+
+    <script>
+        const BACKEND_URL = window.location.origin;
+        let currentVideoId = '';
+        let globalVideoDuration = 0;
+
+        // Upgraded Tab Routing Engine
+        function switchTab(target) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            
+            // Deactivate dynamic success notifications on panel navigation
+            const contactSuccess = document.getElementById('contactSuccess');
+            if (contactSuccess) contactSuccess.classList.add('hidden');
+            
+            // Explicit tab matching lookups
+            if (target === 'downloader') {
+                document.getElementById('downloaderTab').classList.remove('hidden');
+                document.querySelectorAll('.nav-menu a')[0].classList.add('active');
+            } else if (target === 'dashboard') {
+                document.getElementById('dashboardTab').classList.remove('hidden');
+                document.querySelectorAll('.nav-menu a')[1].classList.add('active');
+                renderDashboard();
+            } else if (target === 'about') {
+                document.getElementById('aboutTab').classList.remove('hidden');
+                document.querySelectorAll('.nav-menu a')[2].classList.add('active');
+            } else if (target === 'faq') {
+                document.getElementById('faqTab').classList.remove('hidden');
+                document.querySelectorAll('.nav-menu a')[3].classList.add('active');
+            } else if (target === 'contact') {
+                document.getElementById('contactTab').classList.remove('hidden');
+                document.querySelectorAll('.nav-menu a')[4].classList.add('active');
+            }
+        }
+
+        // FAQ Accordion Click Behavior
+        function toggleFaq(element) {
+            element.classList.toggle('open');
+            const symbol = element.querySelector('.faq-question span');
+            symbol.textContent = element.classList.contains('open') ? '\u2212' : '+';
+        }
+
+        // Mock Contact Form Transmission Interceptor
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactSuccess').classList.remove('hidden');
+        }
+
+        // Universal Multi-Platform Link Verification Layout
+        function isValidMediaUrl(url) {
+            const pattern = /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be|instagram\.com|tiktok\.com|twitter\.com|x\.com)\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
+            return pattern.test(url);
+        }
+
+        // Theme Toggle Class Controller
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // Pipeline Extraction Loop (Phase 1)
+        document.getElementById('fetchForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = document.getElementById('youtubeUrl').value.trim();
+            const validationMessage = document.getElementById('validationMessage');
+            const loaderContainer = document.getElementById('loaderContainer');
+            
+            validationMessage.classList.add('hidden');
+            document.getElementById('videoMetaCard').classList.add('hidden');
+            document.getElementById('playlistCard').classList.add('hidden');
+
+            if (!isValidMediaUrl(url)) {
+                validationMessage.textContent = "Unsupported format array pattern or domain reference trace missing.";
+                validationMessage.classList.remove('hidden');
+                return;
+            }
+
+            loaderContainer.classList.remove('hidden');
+            
+            try {
+                const response = await fetch(`${BACKEND_URL}/info`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url })
+                });
+                const data = await response.json();
+
+                if (!response.ok || data.error) throw new Error(data.error || "Extraction dropped.");
+
+                // Check and Populate Playlist Interface Layout
+                if (data.is_playlist) {
+                    document.getElementById('playlistTitle').textContent = data.playlist_title;
+                    const listContainer = document.getElementById('playlistVideosList');
+                    listContainer.innerHTML = '';
+                    
+                    data.videos.forEach(vid => {
+                        const row = document.createElement('div');
+                        row.className = 'playlist-row';
+                        row.innerHTML = `
+                            <input type="checkbox" value="${vid.url}" data-title="${vid.title}" checked>
+                            <span>${vid.title}</span>
+                            <button class="btn-mini" onclick="loadDirectPlaylistVideo('${vid.url}')">Extract Separately</button>
+                        `;
+                        listContainer.appendChild(row);
+                    });
+                    document.getElementById('playlistCard').classList.remove('hidden');
+                } else {
+                    // Populate Single Video Architecture Details
+                    currentVideoId = data.id;
+                    globalVideoDuration = data.duration;
+                    document.getElementById('videoTitle').textContent = data.title;
+                    document.getElementById('videoAuthor').textContent = `Uploader Reference: ${data.author}`;
+                    document.getElementById('videoThumbnail').src = data.thumbnail;
+                    
+                    document.getElementById('trimStart').value = 0;
+                    document.getElementById('trimEnd').value = data.duration || 60;
+                    document.getElementById('trimEnd').max = data.duration || 9999;
+
+                    const selectEl = document.getElementById('formatSelect');
+                    // Retain clean baseline audio groupings while refreshing video nodes
+                    const videoGroup = selectEl.getElementsByTagName('optgroup')[0];
+                    videoGroup.innerHTML = '';
+                    data.formats.forEach(f => {
+                        const opt = document.createElement('option');
+                        opt.value = f;
+                        opt.textContent = `Video Resolution Track - ${f}`;
+                        videoGroup.appendChild(opt);
+                    });
+
+                    document.getElementById('videoMetaCard').classList.remove('hidden');
+                    saveToLocalStorage(data.title, url);
+                }
+            } catch (err) {
+                validationMessage.textContent = err.message;
+                validationMessage.classList.remove('hidden');
+            } finally {
+                loaderContainer.classList.add('hidden');
+            }
+        });
+
+        function loadDirectPlaylistVideo(url) {
+            document.getElementById('youtubeUrl').value = url;
+            document.getElementById('fetchBtn').click();
+        }
+
+        // Active Long-Polling Worker Execution Loop (Phase 2)
+        document.getElementById('downloadBtn').addEventListener('click', async () => {
+            const url = document.getElementById('youtubeUrl').value.trim();
+            const format = document.getElementById('formatSelect').value;
+            const btn = document.getElementById('downloadBtn');
+            const progressWrapper = document.getElementById('progressWrapper');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const liveLogs = document.getElementById('liveLogs');
+
+            btn.disabled = true;
+            progressWrapper.classList.remove('hidden');
+            
+            let width = 0;
+            const timer = setInterval(() => { if (width < 88) { width += 2; progressBarFill.style.width = `${width}%`; } }, 300);
+
+            const poller = setInterval(async () => {
+                if(!currentVideoId) return;
+                try {
+                    const res = await fetch(`${BACKEND_URL}/status/${currentVideoId}`);
+                    const statusData = await res.json();
+                    liveLogs.textContent = statusData.status;
+                } catch(e){}
+            }, 900);
+
+            // Fetch Trimming Parameters if modified from absolute base frame boundary variables
+            const startTime = parseFloat(document.getElementById('trimStart').value);
+            const endTime = parseFloat(document.getElementById('trimEnd').value);
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/download`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        url: url,
+                        format: format,
+                        id: currentVideoId,
+                        start_time: startTime > 0 ? startTime : null,
+                        end_time: endTime < globalVideoDuration ? endTime : null
+                    })
+                });
+
+                if (!response.ok) throw new Error("Conversion processing failure encountered.");
+
+                const blob = await response.blob();
+                clearInterval(timer); clearInterval(poller);
+                progressBarFill.style.width = '100%';
+                liveLogs.textContent = "Pipeline cycle resolved. Handing link parameter traces to target filesystem.";
+
+                const link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                // Extract clean display parameters out from Content-Disposition headers
+                const disp = response.headers.get('Content-Disposition');
+                link.download = (disp && disp.includes('filename=')) ? disp.split('filename=')[1].replace(/['"]/g, '') : `media_${Date.now()}.mp4`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (err) {
+                clearInterval(timer); clearInterval(poller);
+                liveLogs.textContent = `Interruption Exception Trace: ${err.message}`;
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Dashboard Local Storage State Managers
+        function saveToLocalStorage(title, url) {
+            let history = JSON.parse(localStorage.getItem('media_history')) || [];
+            if(!history.some(item => item.url === url)) {
+                history.push({ title: title, url: url, timestamp: new Date().toLocaleTimeString() });
+                localStorage.setItem('media_history', JSON.stringify(history));
+            }
+        }
+
+        function renderDashboard() {
+            const container = document.getElementById('dashboardHistoryGrid');
+            let history = JSON.parse(localStorage.getItem('media_history')) || [];
+            if(history.length === 0) {
+                container.innerHTML = `<p class="status-text">No items inside local tracker context frames.</p>`;
+                return;
+            }
+            container.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <div>
+                        <strong>${item.title}</strong><br>
+                        <small style="color:var(--text-muted)">Analyzed at: ${item.timestamp}</small>
+                    </div>
+                    <button class="btn-mini" onclick="loadDirectPlaylistVideo('${item.url}'); switchTab('downloader');">Reload Query</button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
